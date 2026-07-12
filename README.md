@@ -8,40 +8,40 @@
 
 ```
 PhytoExpr_2024_PNAS/
-├── data/                                    # 原始数据和数据预处理
-│   ├── select_data.py                       # 数据筛选脚本
-│   ├── work.sh                              # 数据预处理提交脚本
-│   └── data3.csv                            # 预处理后的输入数据（需自行准备）
+├── data/                                         # 原始数据和数据预处理
+│   ├── select_data.py                            # 数据筛选脚本
+│   ├── work.sh                                   # 数据预处理提交脚本
+│   └── data3.csv                                 # 预处理后的输入数据（需自行准备）
 ├── code/
-│   ├── 1_RNA-Seq/                           # RNA-Seq 数据获取与处理
-│   ├── 2_prepare_data_for_PhytoExpr/        # 数据预处理（one-hot 编码等）
+│   ├── 1_RNA-Seq/                                # RNA-Seq 数据获取与处理
+│   ├── 2_prepare_data_for_PhytoExpr/             # 数据预处理（one-hot 编码等）
 │   ├── 3.1_training_and_testing_CNN_stacking2/   # 方法一：CNN + Stacking
-│   │   ├── archi_conv.py                    # 6 种 CNN 架构定义（CmDn 系列）
-│   │   ├── deep_learning_pro_ter.py         # 单模型训练脚本
-│   │   ├── make_prediction.py               # 用训练好的 CNN 预测所有数据
-│   │   ├── make_ensemble_model.py           # 构建 Stacking 集成模型
-│   │   ├── merge_predictions.py             # 合并预测结果
-│   │   ├── command_file_gpu0                # GPU0 训练命令（超参数搜索阶段）
-│   │   ├── command_file_gpu1                # GPU1 训练命令（最优超参数阶段）
-│   │   ├── 1.Run_deep_learning.sh           # 批量训练启动脚本
-│   │   ├── 2.Run_make_prediction.sh         # 批量预测启动脚本
+│   │   ├── archi_conv.py                         # 6 种 CNN 架构定义（CmDn 系列）
+│   │   ├── deep_learning_pro_ter.py              # 单模型训练脚本
+│   │   ├── make_prediction.py                    # 用训练好的 CNN 预测所有数据
+│   │   ├── make_ensemble_model.py                # 构建 Stacking 集成模型
+│   │   ├── merge_predictions.py                  # 合并预测结果
+│   │   ├── command_file_gpu0                     # GPU0 训练命令（超参数搜索阶段）
+│   │   ├── command_file_gpu1                     # GPU1 训练命令（最优超参数阶段）
+│   │   ├── 1.Run_deep_learning.sh                # 批量训练启动脚本
+│   │   ├── 2.Run_make_prediction.sh              # 批量预测启动脚本
 │   │   └── stat/
-│   │       ├── 4.evaluate_ensemble.py       # 集成模型评估脚本
-│   │       ├── evaluation_report.txt        # 评估报告
-│   │       ├── evaluation_tpm.png           # TPM 预测可视化
-│   │       └── evaluation_species.png       # 物种分类可视化
-│   ├── 3.2_traning_and_testing_transformer2/    # 方法二：Transformer
-│   │   ├── model_archi.py                   # Transformer 架构定义
-│   │   ├── transformer.py                   # 模型训练脚本
-│   │   ├── command_file_gpu0                # 训练命令列表
-│   │   ├── Run_script.sh                    # 批量训练启动脚本
+│   │       ├── 4.evaluate_ensemble.py            # 集成模型评估脚本
+│   │       ├── evaluation_report.txt             # 结果：评估报告
+│   │       ├── evaluation_tpm.png                # 结果：TPM 预测可视化
+│   │       └── evaluation_species.png            # 结果：物种分类可视化
+│   ├── 3.2_traning_and_testing_transformer2/     # 方法二：Transformer
+│   │   ├── model_archi.py                        # Transformer 架构定义
+│   │   ├── transformer.py                        # 模型训练脚本
+│   │   ├── command_file_gpu0                     # 训练命令列表
+│   │   ├── Run_script.sh                         # 批量训练启动脚本
 │   │   └── stat/
-│   │       ├── plot_training.py             # 训练过程可视化
-│   │       └── training_process.png         # 训练曲线图
-│   ├── 4.1_occlusion_for_CNN_stacking/      # CNN 遮挡实验（重要性分析）
-│   ├── 4.2_occlusion_for_transformer/       # Transformer 遮挡实验
-│   ├── 5_overlap_between_importance_scores_with_other_features/  # 特征重要性交叉验证
-│   └── 6_in_silico_evolution/              # 计算机模拟进化
+│   │       ├── plot_training.py                  # 训练过程可视化
+│   │       └── training_process.png              # 结果：训练曲线图
+│   ├── 4.1_occlusion_for_CNN_stacking/           # CNN 遮挡实验（重要性分析），本教程未执行
+│   ├── 4.2_occlusion_for_transformer/            # Transformer 遮挡实验，本教程未执行
+│   ├── 5_overlap_between_importance_scores_with_other_features/  # 特征重要性交叉验证，本教程未执行
+│   └── 6_in_silico_evolution/                                    # 计算机模拟进化，本教程未执行
 └── README.md
 ```
 
@@ -68,6 +68,7 @@ deep_learning_pro_ter.py 批量训练 → SUMMARY_FILE_1
 结果整理 → hyperparameter_optimization.txt
        ↓
 训练随机森林 → 预测全部超参数组合精度 → 选出最优 300 组
+（注意：考虑到资源消耗，这里没有进行超参数调优，只跑了两个超参数组合）
        ↓
 command_file_gpu1（300 条训练命令）
        ↓
@@ -94,32 +95,17 @@ make_ensemble_model.py
 data3.csv（one-hot 编码 DNA 序列）
        ↓
 Transformer 模型训练（transformer.py）
-  · Stem       → 初始卷积 + 残差 + 4× 池化下采样
-  · Conv Tower → 多层卷积-残差-池化，滤波器指数增长
-  · Transformer → 多头自注意力编码器 + MLP (FFN)
-  · Output Head → Cropping → Conv1D → Flatten → Dense
+  · Stem            → 初始卷积 + 残差 + 4× 池化下采样
+  · Conv Tower      → 多层卷积-残差-池化，滤波器指数增长
+  · Transformer     → 多头自注意力编码器 + MLP (FFN)
+  · Output Head     → Cropping → Conv1D → Flatten → Dense
        ↓
 多任务学习（同时输出 TPM 和物种分类）
-  · tpm_output     → Dense(1, ReLU)     — 回归
-  · species_output → Dense(17, Softmax) — 分类
+  · tpm_output      → Dense(1, ReLU)     — 回归
+  · species_output  → Dense(17, Softmax) — 分类
        ↓
 最终 Transformer 模型 .h5
 ```
-
----
-
-## 两种方法对比
-
-| 特性 | CNN + Stacking | Transformer |
-|------|---------------|-------------|
-| **核心思路** | 多 CNN 集成，超参数搜索 | 单模型，注意力机制 |
-| **架构数量** | 27 个子模型（来自 6 种基础架构） | 1 个模型 |
-| **关键模块** | Conv1D → MaxPool → Dense | Stem → ConvTower → MHA → MLP |
-| **超参数选择** | 随机搜索 + 随机森林预测 | 手动配置 |
-| **集成方式** | Stacking（线性回归 + 平均） | 无需集成 |
-| **任务类型** | TPM 回归 + 物种分类（多任务） | TPM 回归 + 物种分类（多任务） |
-| **物种数** | 17 | 17 |
-| **输入长度** | 10,000 bp（one-hot: 10000×4） | 10,000 bp（one-hot: 10000×4） |
 
 ---
 
@@ -194,72 +180,6 @@ Input (10000×4)
 
 ---
 
-## 使用方式
-
-### 环境配置
-
-```bash
-conda create -n phytoexpr python=3.x
-conda activate phytoexpr
-pip install tensorflow keras numpy pandas scikit-learn
-```
-
-GPU 推荐（RTX 4090 / 24GB VRAM），需 CUDA 11.8+。
-
-### 数据准备
-
-```bash
-cd data
-bash work.sh          # 生成 data3.csv
-```
-
-### 方法一：运行 CNN + Stacking
-
-```bash
-cd code/3.1_training_and_testing_CNN_stacking2
-
-# 阶段1：超参数搜索（GPU0）
-bash 1.Run_deep_learning.sh    # 执行 command_file_gpu0 中的 300 条命令
-
-# 阶段2：最优超参数训练（GPU1）
-# 使用随机森林选出的最优 300 组，执行 command_file_gpu1
-
-# 阶段3：生成预测
-bash 2.Run_make_prediction.sh  # 27 个 CNN 分别预测
-
-# 阶段4：构建集成模型
-python make_ensemble_model.py 0 <model_dir>
-
-# 阶段5：评估
-cd stat && python 4.evaluate_ensemble.py
-```
-
-### 方法二：运行 Transformer
-
-```bash
-cd code/3.2_traning_and_testing_transformer2
-
-# 训练
-bash Run_script.sh             # 执行 command_file_gpu0 中的训练命令
-# 或直接运行：
-python transformer.py 0 all pro+ter median div1 1 4000 6000 128 128 both 1.0 <archi_params...>
-
-# 可视化训练过程
-cd stat && python plot_training.py
-```
-
----
-
-## 依赖环境
-
-- Python 3.x
-- TensorFlow / Keras
-- NumPy, Pandas, scikit-learn
-- CUDA 11.8 + cuDNN（GPU 训练）
-- GPU：NVIDIA RTX 4090 或同等（24GB VRAM）
-
----
-
 ## 引用
 
-If you use this code, please cite the original PhytoExpr paper (PNAS 2024).
+T. Li, H. Xu, S. Teng, M. Suo, R. Bahitwa, M. Xu, Y. Qian, G.P. Ramstein, B. Song, E.S. Buckler, & H. Wang, Modeling 0.6 million genes for the rational design of functional cis-regulatory variants and de novo design of cis-regulatory sequences, Proc. Natl. Acad. Sci. U.S.A. 121 (26) e2319811121, https://doi.org/10.1073/pnas.2319811121 (2024).
